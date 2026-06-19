@@ -1,0 +1,423 @@
+<div class="converted_description">
+<style>
+  /* ── RESET & BASE ──────────────────────────────────────────── */
+  .sd-wrap *,
+  .sd-wrap *::before,
+  .sd-wrap *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sd-wrap {
+    --c-bg:       #ffffff;
+    --c-bg-alt:   #f4f5f7;
+    --c-bg-card:  #f9f9fb;
+    --c-border:   #e2e4e9;
+    --c-text:     #1a1c22;
+    --c-muted:    #6b7080;
+    --c-accent:   #0a84ff;
+    --c-shadow:   0 2px 12px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.05);
+    --c-shadow-lg:0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+    --radius:     10px;
+    --gap:        28px;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--c-text);
+    background: var(--c-bg);
+  }
+
+  /* ── SECTIONS ──────────────────────────────────────────────── */
+  .sd-section {
+    padding: 0 20px;
+    border-top: 1px solid var(--c-border);
+  }
+  .sd-section--alt {
+    background: var(--c-bg-alt);
+  }
+
+  .sd-container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADINGS ──────────────────────────────────────────────── */
+  .sd-section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .sd-section-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--c-text);
+    margin-bottom: 8px;
+  }
+  .sd-section-header p {
+    color: var(--c-muted);
+    font-size: 15px;
+  }
+
+  /* ── OVERVIEW GRID ─────────────────────────────────────────── */
+  .sd-overview-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+  }
+  @media (min-width: 680px) {
+    .sd-overview-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .sd-overview-card {
+    background: var(--c-bg-card);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--c-shadow);
+  }
+  .sd-overview-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+  }
+  .sd-overview-card-body {
+    padding: 18px 20px 20px;
+  }
+  .sd-overview-card-body h5 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--c-text);
+  }
+  .sd-overview-card-body p {
+    font-size: 13.5px;
+    color: var(--c-muted);
+  }
+
+  /* ── FEATURE CARDS (alternating) ───────────────────────────── */
+  .sd-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+
+  .sd-feature-card {
+    background: var(--c-bg-card);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--c-shadow-lg);
+  }
+
+  /*
+   * Mobile: image always on top, text below — regardless of desktop order.
+   * We use flex-direction: column and explicit order values.
+   */
+  .sd-feature-inner {
+    display: flex;
+    flex-direction: column;   /* stack on mobile */
+  }
+
+  /* Image block — always order:0 on mobile so it renders first */
+  .sd-feature-media {
+    order: 0;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .sd-feature-media img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Text block — always order:1 on mobile so it renders second */
+  .sd-feature-body {
+    order: 1;
+    padding: 24px 28px;
+  }
+  .sd-feature-body h5 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--c-text);
+    letter-spacing: -0.2px;
+  }
+  .sd-feature-body p {
+    font-size: 14px;
+    color: var(--c-muted);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .sd-feature-body ul {
+    padding-left: 18px;
+    color: var(--c-muted);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .sd-feature-body strong {
+    color: var(--c-text);
+  }
+
+  /* On desktop: side-by-side, 50/50 */
+  @media (min-width: 680px) {
+    .sd-feature-inner {
+      flex-direction: row;
+      align-items: center;
+      min-height: 280px;
+    }
+    .sd-feature-media {
+      width: 50%;
+      align-self: stretch;
+    }
+    .sd-feature-media img {
+      height: 100%;
+      min-height: 280px;
+    }
+    .sd-feature-body {
+      width: 50%;
+    }
+
+    /*
+     * Alternate cards: flip so image is on the right.
+     * Use order to swap visually without changing DOM order.
+     * Both media and body keep their natural flex order but we
+     * swap them for .sd-feature-card--flip.
+     */
+    .sd-feature-card--flip .sd-feature-media {
+      order: 1;   /* image goes right on desktop */
+    }
+    .sd-feature-card--flip .sd-feature-body {
+      order: 0;   /* text goes left on desktop */
+    }
+
+    /* Rounding: standard card = image left, rounded on left */
+    .sd-feature-card:not(.sd-feature-card--flip) .sd-feature-media img {
+      border-radius: var(--radius) 0 0 var(--radius);
+    }
+    /* Flip card = image right, rounded on right */
+    .sd-feature-card--flip .sd-feature-media img {
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+  }
+
+  /* ── WORKFLOW GRID ─────────────────────────────────────────── */
+  .sd-workflow-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+    margin-bottom: 40px;
+  }
+  @media (min-width: 680px) {
+    .sd-workflow-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .sd-workflow-card {
+    background: var(--c-bg);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: 22px 22px 24px;
+    box-shadow: var(--c-shadow);
+  }
+  .sd-workflow-card h5 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--c-text);
+  }
+  .sd-workflow-card p {
+    font-size: 13.5px;
+    color: var(--c-muted);
+    line-height: 1.7;
+  }
+
+  .sd-workflow-footer {
+    text-align: center;
+  }
+  .sd-workflow-footer p {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--c-text);
+    margin-bottom: 6px;
+  }
+  .sd-workflow-footer p.muted {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--c-muted);
+  }
+</style>
+
+<div class="sd-wrap">
+
+  <!-- ── OVERVIEW ──────────────────────────────────────────────── -->
+  <section class="sd-section">
+    <div class="sd-container">
+      <div class="sd-section-header">
+        <h2>Overview</h2>
+        <p>Everything you need to get started quickly.</p>
+      </div>
+      <div class="sd-overview-grid">
+
+        <div class="sd-overview-card">
+          <img src="https://aescripts.com/media/author/author_media/postcode/sshotify_scr_main_v001.jpg" alt="Shotify main screen">
+          <div class="sd-overview-card-body">
+            <h5>Generate Entire Shot Sequences Instantly</h5>
+            <p>Designed for real-world VFX editorial workflows.</p>
+          </div>
+        </div>
+
+        <div class="sd-overview-card">
+          <img src="https://aescripts.com/media/author/author_media/postcode/sshotify_scr_matte_v001.jpg" alt="Shotify matte overlays">
+          <div class="sd-overview-card-body">
+            <h5>Smart Shot Overlays</h5>
+            <p>Add production-ready shot overlays and frame counters instantly.</p>
+          </div>
+        </div>
+
+        <div class="sd-overview-card">
+          <img src="https://aescripts.com/media/author/author_media/postcode/sshotify_scr_export_v001.jpg" alt="Shotify export screen">
+          <div class="sd-overview-card-body">
+            <h5>Quickly Export Per Shot</h5>
+            <p>Export per-shot movies or thumbnails for ftrack, ShotGrid, reviews or databases.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ──────────────────────────────────────────────── -->
+  <section class="sd-section sd-section--alt">
+    <div class="sd-container">
+      <div class="sd-section-header">
+        <h2>Features</h2>
+      </div>
+      <div class="sd-feature-list">
+
+        <!-- Card 1: text left, image right (standard) -->
+        <div class="sd-feature-card">
+          <div class="sd-feature-inner">
+            <div class="sd-feature-body">
+              <h5>Production-Ready Shot Generation</h5>
+              <p>Generate placeholders instantly with the following parameters:</p>
+              <ul>
+                <li>Scene Number</li>
+                <li>First Shot</li>
+                <li>Increment</li>
+                <li>Shot Padding</li>
+                <li>Shot Count</li>
+                <li>Cut In Frame Number</li>
+                <li>Frame Rate</li>
+              </ul>
+            </div>
+            <div class="sd-feature-media">
+              <img src="https://aescripts.com/media/author/author_media/postcode/sshotify_generate_v01.gif"
+                alt="Animated GIF showing the Shotify plugin's generation panel in Premiere Pro">
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: image left, text right (flip) -->
+        <div class="sd-feature-card sd-feature-card--flip">
+          <div class="sd-feature-inner">
+            <div class="sd-feature-body">
+              <h5>Renumber Clips</h5>
+              <p>Renumber entire timelines instantly. Select clips, define new numbering rules and rename shots in seconds.</p>
+            </div>
+            <div class="sd-feature-media">
+              <img src="https://aescripts.com/media/author/author_media/postcode/sshotify_renumber_v02.gif"
+                alt="Animated GIF showing the Shotify plugin's Renumbering feature">
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: text left, image right (standard) -->
+        <div class="sd-feature-card">
+          <div class="sd-feature-inner">
+            <div class="sd-feature-body">
+              <h5>Thumbnails in a Click</h5>
+              <p>Export thumbnails from the first frame of every shot, instantly.<br>
+                <strong>Shotify</strong> automatically names files to match your shot numbers, making them ideal for spreadsheets, ftrack or ShotGrid workflows.
+              </p>
+            </div>
+            <div class="sd-feature-media">
+              <img src="https://aescripts.com/media/author/author_media/postcode/sshotify_thumbnails_export.gif" alt="Thumbnail export feature">
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: image left, text right (flip) -->
+        <div class="sd-feature-card sd-feature-card--flip">
+          <div class="sd-feature-inner">
+            <div class="sd-feature-body">
+              <h5>Export Movie References</h5>
+              <p>Export per-shot movie references automatically with a single click.<br>
+                Choose an export location and <strong>Shotify</strong> handles the rest.
+              </p>
+            </div>
+            <div class="sd-feature-media">
+              <img src="https://aescripts.com/media/author/author_media/postcode/sshotify_shots_export.gif" alt="Movie reference export feature">
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: text left, image right (standard) -->
+        <div class="sd-feature-card">
+          <div class="sd-feature-inner">
+            <div class="sd-feature-body">
+              <h5>OpenTimelineIO Ready</h5>
+              <p>Shotify placeholders are designed for OTIO/OpenTimelineIO workflows.<br>
+                Generated clips include accurate frame-referenced metadata and timecode, making them ideal for modern VFX and editorial pipelines.<br>
+                Export XML from Premiere Pro or export OTIO directly in Premiere Pro 2026+ workflows.
+              </p>
+            </div>
+            <div class="sd-feature-media">
+              <img src="https://aescripts.com/media/author/author_media/postcode/sshotify_otio_v02.gif" alt="OpenTimelineIO workflow feature">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WORKFLOW ───────────────────────────────────────────────── -->
+  <section class="sd-section">
+    <div class="sd-container">
+      <div class="sd-section-header">
+        <h2>Built for Real Editorial Workflows</h2>
+        <p>Designed for assistant editors, VFX editors and post-production teams working at scale.</p>
+      </div>
+      <div class="sd-workflow-grid">
+
+        <div class="sd-workflow-card">
+          <h5>VFX Turnovers</h5>
+          <p>Generate shot placeholders, overlays and exports for fast and consistent VFX turnover prep.</p>
+        </div>
+
+        <div class="sd-workflow-card">
+          <h5>ShotGrid &amp; ftrack</h5>
+          <p>Export thumbnails and movie references ready for review systems, tracking databases and production pipelines.</p>
+        </div>
+
+        <div class="sd-workflow-card">
+          <h5>OTIO Pipelines</h5>
+          <p>Built to support modern OpenTimelineIO workflows with accurate frame-referenced metadata and editorial exports.</p>
+        </div>
+
+      </div>
+      <div class="sd-workflow-footer">
+        <p>Generate and export hundreds of shots in minutes instead of hours.</p>
+        <p class="muted">Built by working editorial and VFX professionals.</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /.sd-wrap -->
+</div><!-- /.converted_description -->
